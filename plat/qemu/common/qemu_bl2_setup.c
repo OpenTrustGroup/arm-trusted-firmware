@@ -368,6 +368,7 @@ static void remove_na_node_from_hee(void *fdt)
 	qemu_fdt_del_node(fdt, "/pl011@9040000"); /* remove tee uart */
 }
 
+#ifdef SPD_nebula
 /* Remove the not applicable nodes from the tee device tree */
 static void remove_na_node_from_tee(void *fdt)
 {
@@ -380,6 +381,7 @@ static void remove_na_node_from_tee(void *fdt)
 	qemu_fdt_del_node(fdt, "/pl011@9000000"); /* remove hee uart */
 	qemu_fdt_del_node(fdt, "/pl011@9001000"); /* remove ree uart */
 }
+#endif
 
 static int nbl_bl2_handle_post_image_load(unsigned int image_id)
 {
@@ -434,8 +436,13 @@ static int nbl_bl2_handle_post_image_load(unsigned int image_id)
 			}
 			/* Remove unnecessary stuffs in hee device tree. */
 			remove_na_node_from_hee((void*)(uintptr_t)qemu_fdt_get_prop(node[BL33_IMAGE_ID], "reg", 0));
-			/* Remove unnecessary stuffs in tee device tree. */
+#ifdef SPD_nebula
+			/*
+			 * Remove unnecessary stuffs in tee device tree. Without
+			 * a TEE no device tree was copied to tee-region.
+			 */
 			remove_na_node_from_tee((void*)(uintptr_t)qemu_fdt_get_prop(node[BL32_IMAGE_ID], "reg", 0));
+#endif
 			break;
 		default:
 			break;
