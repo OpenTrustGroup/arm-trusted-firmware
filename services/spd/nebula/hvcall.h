@@ -99,6 +99,7 @@
 #define SMC_NC_NBL_VDEV_KICK_VQ             SMC_STDCALL_NR(SMC_ENTITY_NEBULA, 135)
 #define SMC_SC_NBL_TEST_ADD                 SMC_STDCALL_NR(SMC_ENTITY_NEBULA, 200)
 #define SMC_SC_NBL_TEST_MULTIPLY            SMC_STDCALL_NR(SMC_ENTITY_NEBULA, 201)
+#define SMC_SC_NBL_DEBUG                    SMC_STDCALL_NR(SMC_ENTITY_NEBULA, 255)
 
 /****************************************************/
 /********** PLATFORM Specific SMC Calls *************/

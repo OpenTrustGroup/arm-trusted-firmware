@@ -565,6 +565,13 @@ static uintptr_t trusty_smc_handler(uint32_t smc_fid,
 			return trusty_fiq_exit(handle, x1, x2, x3);
 		case SMC_FC64_GET_TIMER:
 			return get_secure_timer(handle);
+		case SMC_SC_NBL_DEBUG: //0x340000ff
+			INFO("%s (0x%x, 0x%lx, 0x%lx, 0x%lx, 0x%lx, %p, %p, 0x%lx) \
+			     cpu %d, unknown smc\n",
+			     __func__, smc_fid, x1, x2, x3, x4, cookie, handle, flags,
+			     plat_my_core_pos());
+			SMC_RET0(handle);
+
 		default:
 			if (is_hypervisor_mode())
 				vmid = SMC_GET_GP(handle, CTX_GPREG_X7);
